@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoilCon 2026 — National Soil Health &amp; Regenerative Agriculture Summit | Las Vegas</title>
+<meta name="description" content="SoilCon 2026, presented by the North American Soil Health Alliance. November 11–14, 2026, Caesars Forum, Las Vegas. 90+ sessions, 60+ exhibitors, up to 18.5 CCA CEUs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --soil:#3B2F26;        /* deep soil brown */
+    --loam:#6B4E37;        /* medium loam */
+    --crop:#4E7A3E;        /* healthy crop green */
+    --crop-dk:#3C5F30;
+    --wheat:#C39A2B;       /* wheat / gold */
+    --paper:#F6F2E9;       /* warm paper */
+    --paper-2:#EFE9DB;
+    --ink:#2A2420;         /* body ink */
+    --muted:#6a6157;
+    --line:#e0d8c8;
+    --white:#fffdf8;
+    --slab:"Roboto Slab",Georgia,serif;
+    --sans:"Inter",-apple-system,system-ui,sans-serif;
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:var(--slab);line-height:1.12;color:var(--soil);font-weight:700}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--crop)}
+  .btn{display:inline-block;font-family:var(--sans);font-weight:700;font-size:.95rem;padding:14px 26px;border-radius:4px;cursor:pointer;border:2px solid transparent;transition:.15s}
+  .btn-primary{background:var(--crop);color:#fff}
+  .btn-primary:hover{background:var(--crop-dk)}
+  .btn-ghost{border-color:rgba(255,255,255,.6);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .btn-dark{background:var(--soil);color:#fff}
+  .btn-dark:hover{background:#4b3c30}
+
+  /* soil-horizon strata signature band */
+  .strata{height:10px;display:flex}
+  .strata span{flex:1}
+  .strata .o{background:#2b2019}
+  .strata .a{background:#5a4230}
+  .strata .b{background:#916b41}
+  .strata .c{background:#c39a2b}
+
+  /* top bar / nav */
+  .announce{background:var(--soil);color:#efe4cf;font-size:.82rem;text-align:center;padding:8px 16px;letter-spacing:.02em}
+  .announce b{color:#fff}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--slab);font-weight:800;color:var(--soil);font-size:1.15rem;letter-spacing:-.01em}
+  .brand .mark{width:34px;height:34px;border-radius:6px;background:var(--crop);position:relative;flex:0 0 auto;overflow:hidden}
+  .brand .mark::before{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:var(--loam)}
+  .brand .mark::after{content:"";position:absolute;left:50%;top:16%;width:3px;height:34%;background:#dff0cf;transform:translateX(-50%);border-radius:2px;box-shadow:-5px 3px 0 -1px #dff0cf,5px 3px 0 -1px #dff0cf}
+  .brand small{display:block;font-family:var(--sans);font-weight:600;font-size:.62rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:1px}
+  .navlinks{display:flex;align-items:center;gap:26px}
+  .navlinks a{font-size:.9rem;font-weight:600;color:var(--ink)}
+  .navlinks a:hover{color:var(--crop)}
+  .navlinks .btn{padding:10px 20px;color:#fff}
+  .menu-btn{display:none;background:none;border:0;font-size:1.6rem;color:var(--soil);cursor:pointer}
+
+  /* hero */
+  .hero{position:relative;color:#f4ecdc;background:
+      linear-gradient(180deg,rgba(30,23,17,.82),rgba(30,23,17,.9)),
+      radial-gradient(1200px 500px at 70% -10%,rgba(78,122,62,.55),transparent 60%),
+      linear-gradient(160deg,#4a3728,#2b2019 70%);
+    overflow:hidden}
+  .hero .wrap{position:relative;padding:88px 24px 96px}
+  .hero h1{color:#fff;font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:800;max-width:15ch;letter-spacing:-.015em}
+  .hero .tag{font-size:clamp(1.05rem,2.2vw,1.35rem);color:#e5dcc8;max-width:46ch;margin-top:20px;font-weight:400}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:14px 34px;margin:34px 0 34px;font-size:1.02rem}
+  .hero .meta div{display:flex;align-items:center;gap:9px}
+  .hero .meta .k{color:var(--wheat);font-weight:700;font-family:var(--slab)}
+  .hero .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+  .hero .presented{position:absolute;right:24px;top:26px;text-align:right;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#c9bda3;line-height:1.7}
+  .hero .presented b{color:#fff;letter-spacing:.02em;font-family:var(--slab)}
+
+  /* stat strip */
+  .stats{background:var(--white);border-bottom:1px solid var(--line)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center}
+  .stat{padding:30px 12px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat .n{font-family:var(--slab);font-weight:800;font-size:2.2rem;color:var(--crop-dk)}
+  .stat .l{font-size:.82rem;font-weight:600;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+
+  section{padding:80px 0}
+  .section-head{max-width:640px;margin-bottom:42px}
+  .section-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-top:10px}
+  .section-head p{color:var(--muted);font-size:1.06rem;margin-top:14px}
+
+  /* about */
+  .about{background:var(--paper-2)}
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+  .about p{margin-bottom:16px;font-size:1.05rem}
+  .why{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:28px 30px}
+  .why h3{font-size:1.15rem;margin-bottom:14px}
+  .why ul{list-style:none}
+  .why li{padding:9px 0 9px 28px;position:relative;font-size:.98rem;border-bottom:1px dashed var(--line)}
+  .why li:last-child{border-bottom:0}
+  .why li::before{content:"";position:absolute;left:2px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--crop);box-shadow:0 0 0 3px rgba(78,122,62,.18)}
+
+  /* tracks */
+  .track-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .track{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--crop);border-radius:8px;padding:26px 24px;transition:.15s}
+  .track:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(59,47,38,.10)}
+  .track .num{font-family:var(--slab);font-weight:800;color:var(--wheat);font-size:.9rem;letter-spacing:.06em}
+  .track h3{font-size:1.18rem;margin:8px 0 10px}
+  .track p{font-size:.94rem;color:var(--muted)}
+
+  /* speakers */
+  .speakers{background:var(--soil);color:#efe6d4}
+  .speakers h2{color:#fff}
+  .speakers .section-head p{color:#c9bda3}
+  .spk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .spk{background:#463829;border:1px solid #56462f;border-radius:8px;overflow:hidden}
+  .spk .avatar{height:150px;background:linear-gradient(150deg,#6b4e37,#463829);display:flex;align-items:flex-end;justify-content:center;position:relative}
+  .spk .avatar span{font-family:var(--slab);font-weight:800;font-size:2.6rem;color:rgba(255,255,255,.28);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+  .spk .avatar .kbadge{position:absolute;top:12px;left:12px;background:var(--wheat);color:#2b2019;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:3px}
+  .spk .body{padding:18px 20px}
+  .spk h3{color:#fff;font-size:1.08rem}
+  .spk .role{color:var(--wheat);font-size:.86rem;font-weight:600;margin-top:3px}
+  .spk .org{color:#c1b498;font-size:.86rem;margin-top:1px}
+
+  /* agenda */
+  .agenda-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .day{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .day .dh{background:var(--crop-dk);color:#fff;padding:16px 18px}
+  .day .dh .d{font-family:var(--slab);font-weight:800;font-size:1.05rem}
+  .day .dh .dd{font-size:.82rem;color:#d6e6cc;letter-spacing:.04em}
+  .day ul{list-style:none;padding:12px 18px 20px}
+  .day li{padding:11px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .day li:last-child{border-bottom:0}
+  .day li time{display:block;font-weight:700;color:var(--loam);font-size:.78rem;letter-spacing:.03em}
+  .agenda-note{margin-top:22px;font-size:.92rem;color:var(--muted)}
+  .agenda-note b{color:var(--soil)}
+
+  /* pricing */
+  .pricing{background:var(--paper-2)}
+  .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .price{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:26px 22px;text-align:center;position:relative}
+  .price.feat{border:2px solid var(--crop);box-shadow:0 14px 30px rgba(78,122,62,.14)}
+  .price .rib{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--crop);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:20px}
+  .price .t{font-weight:700;font-size:1.02rem;color:var(--soil)}
+  .price .amt{font-family:var(--slab);font-weight:800;font-size:2.3rem;color:var(--crop-dk);margin:10px 0 2px}
+  .price .amt small{font-size:.9rem;color:var(--muted);font-weight:600}
+  .price .sub{font-size:.84rem;color:var(--muted);min-height:34px}
+  .price .btn{margin-top:14px;width:100%;padding:11px}
+  .earlybird{background:var(--wheat);color:#3a2c10;text-align:center;font-weight:600;padding:12px;border-radius:6px;margin-bottom:26px;font-size:.95rem}
+  .ceu{margin-top:26px;background:var(--white);border:1px dashed var(--loam);border-radius:8px;padding:18px 22px;font-size:.94rem;color:var(--ink)}
+  .ceu b{color:var(--crop-dk)}
+
+  /* venue */
+  .venue-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .venue-card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:34px 32px}
+  .venue-card h3{font-size:1.4rem}
+  .venue-card .addr{color:var(--muted);margin:6px 0 20px}
+  .hotelbox{background:var(--paper-2);border-radius:8px;padding:18px 20px;margin-top:18px}
+  .hotelbox .h{font-weight:700;color:var(--soil);font-size:.95rem}
+  .hotelbox .r{font-family:var(--slab);font-weight:800;color:var(--crop-dk);font-size:1.4rem}
+  .hotelbox .n{font-size:.82rem;color:var(--muted)}
+  .mapbox{border-radius:10px;overflow:hidden;border:1px solid var(--line);min-height:340px;background:
+     repeating-linear-gradient(0deg,#e7e0d0,#e7e0d0 1px,transparent 1px,transparent 34px),
+     repeating-linear-gradient(90deg,#e7e0d0,#e7e0d0 1px,transparent 1px,transparent 34px),
+     linear-gradient(150deg,#eef1e6,#e4e9db);position:relative}
+  .mapbox .pin{position:absolute;top:44%;left:47%;transform:translate(-50%,-100%);text-align:center}
+  .mapbox .pin .dot{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--crop);transform:rotate(-45deg);margin:0 auto;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+  .mapbox .pin .lbl{background:#fff;border:1px solid var(--line);border-radius:5px;padding:4px 10px;font-size:.8rem;font-weight:700;color:var(--soil);margin-top:10px;white-space:nowrap}
+  .mapbox .rd{position:absolute;left:0;right:0;top:44%;height:12px;background:#d8cfbd;transform:rotate(-8deg)}
+
+  /* field tour callout */
+  .tour{background:linear-gradient(150deg,#3c5f30,#2f4b26);color:#eef4e6}
+  .tour .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  .tour .eyebrow{color:var(--wheat)}
+  .tour h2{color:#fff;font-size:2rem;margin:8px 0 14px}
+  .tour p{color:#d8e6cd;font-size:1.05rem}
+  .tour .price-tag{font-family:var(--slab);font-weight:800;font-size:2.4rem;color:#fff}
+  .tour .tbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:26px}
+  .tour .tbox ul{list-style:none;margin-top:8px}
+  .tour .tbox li{padding:7px 0 7px 24px;position:relative;font-size:.95rem;color:#e6f0dd}
+  .tour .tbox li::before{content:"✦";position:absolute;left:0;color:var(--wheat)}
+
+  /* sponsors */
+  .spon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:14px}
+  .logo{background:var(--white);border:1px solid var(--line);border-radius:8px;height:96px;display:flex;align-items:center;justify-content:center;font-family:var(--slab);font-weight:800;color:var(--loam);font-size:1.15rem;letter-spacing:-.01em;text-align:center;padding:10px}
+  .logo span{color:var(--crop)}
+  .tier-lbl{text-align:center;font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 18px}
+
+  /* faq */
+  .faq{background:var(--paper-2)}
+  .faq-item{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:22px 26px;margin-bottom:14px}
+  .faq-item h3{font-size:1.05rem;margin-bottom:7px}
+  .faq-item p{color:var(--muted);font-size:.96rem}
+
+  /* final cta */
+  .final{background:var(--soil);color:#f0e7d6;text-align:center}
+  .final h2{color:#fff;font-size:clamp(1.9rem,4vw,2.8rem);max-width:20ch;margin:0 auto 16px}
+  .final p{color:#c9bda3;max-width:52ch;margin:0 auto 30px;font-size:1.05rem}
+  .final .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* footer */
+  footer{background:#241b14;color:#b8ab93;font-size:.9rem}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px;padding:56px 0 34px}
+  .foot-grid h4{color:#fff;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;font-family:var(--sans);font-weight:700}
+  .foot-grid a{display:block;padding:5px 0;color:#b8ab93}
+  .foot-grid a:hover{color:var(--wheat)}
+  .foot-brand .brand{color:#fff;margin-bottom:12px}
+  .foot-brand .brand small{color:#8f8467}
+  .foot-brand p{max-width:34ch;line-height:1.7}
+  .foot-bottom{border-top:1px solid #3a2e22;padding:22px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:#8f8467}
+
+  @media(max-width:900px){
+    .navlinks{display:none}
+    .navlinks.open{display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:18px 24px;gap:16px;align-items:flex-start}
+    .menu-btn{display:block}
+    .about-grid,.venue-grid,.tour .wrap{grid-template-columns:1fr;gap:30px}
+    .track-grid,.spk-grid,.spon-grid{grid-template-columns:repeat(2,1fr)}
+    .agenda-wrap,.price-grid{grid-template-columns:repeat(2,1fr)}
+    .stats .wrap{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .hero .presented{position:static;text-align:left;margin-bottom:20px}
+  }
+  @media(max-width:560px){
+    .track-grid,.spk-grid,.agenda-wrap,.price-grid,.spon-grid{grid-template-columns:1fr}
+    section{padding:56px 0}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="strata"><span class="o"></span><span class="a"></span><span class="b"></span><span class="c"></span></div>
+
+<div class="announce">Early-bird registration ends <b>September 30, 2026</b> — save up to $150 on full conference passes.</div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <span class="mark"></span>
+      <span>SoilCon 2026<small>North American Soil Health Alliance</small></span>
+    </a>
+    <nav class="navlinks" id="nav">
+      <a href="#about">About</a>
+      <a href="#agenda">Schedule</a>
+      <a href="#venue">Venue</a>
+      <a href="#register" class="btn btn-primary">Register</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="wrap">
+    <div class="presented">Presented by<br><b>NASHA</b></div>
+    <span class="eyebrow" style="color:var(--wheat)">14th Annual Summit</span>
+    <h1>The science and business of living soil.</h1>
+    <p class="tag">SoilCon 2026 brings together 1,200+ soil scientists, agronomists, farmers, ranchers, and ag-tech innovators for four days of research, field practice, and regenerative markets.</p>
+    <div class="meta">
+      <div><span class="k">📅</span> November 11–14, 2026</div>
+      <div><span class="k">📍</span> Caesars Forum, Las Vegas</div>
+      <div><span class="k">🎓</span> Up to 18.5 CCA CEUs</div>
+    </div>
+    <div class="cta-row">
+      <a href="#register" class="btn btn-primary">Register now</a>
+      <a href="#agenda" class="btn btn-ghost">View the program</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="n">1,200+</div><div class="l">Attendees</div></div>
+    <div class="stat"><div class="n">90+</div><div class="l">Sessions</div></div>
+    <div class="stat"><div class="n">60+</div><div class="l">Exhibitors</div></div>
+    <div class="stat"><div class="n">18.5</div><div class="l">CCA CEUs</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow">About the summit</span>
+        <h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem);margin:10px 0 20px">Four days below the surface</h2>
+        <p>For more than a decade, SoilCon has been the meeting point for the people who work with soil for a living. The 2026 program pairs peer-reviewed soil science with the on-farm practice and market mechanics driving the shift to regenerative systems.</p>
+        <p>Mornings open with plenary keynotes; afternoons move into concurrent breakout sessions, hands-on workshops, and a 60,000 sq ft exhibit hall. This year's Las Vegas program adds an optional arid-soils field day in the Mojave.</p>
+        <p>SoilCon is produced by the <b>North American Soil Health Alliance (NASHA)</b>, a nonprofit membership organization advancing soil-health research, education, and practitioner networks across the U.S., Canada, and Mexico.</p>
+      </div>
+      <aside class="why">
+        <h3>Who should attend</h3>
+        <ul>
+          <li>Certified Crop Advisers &amp; agronomists</li>
+          <li>Soil scientists &amp; extension researchers</li>
+          <li>Row-crop, specialty, and grazing operators</li>
+          <li>Carbon program &amp; MRV professionals</li>
+          <li>Ag-tech, sensing &amp; inputs companies</li>
+          <li>Conservation districts &amp; agency staff</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Schedule at a glance</span>
+      <h2>Four days, November 11–14</h2>
+      <p>Detailed session grid and personal scheduler open to registrants in October. Times shown in Pacific.</p>
+    </div>
+    <div class="agenda-wrap">
+      <div class="day">
+        <div class="dh"><div class="d">Day 1</div><div class="dd">Wed · Nov 11</div></div>
+        <ul>
+          <li><time>8:00 AM</time>Registration &amp; badge pickup opens</li>
+          <li><time>9:00 AM</time>Pre-conference workshops: soil pit reading &amp; infiltration testing</li>
+          <li><time>1:00 PM</time>Short courses (add-on)</li>
+          <li><time>5:30 PM</time>Welcome reception, exhibit hall</li>
+        </ul>
+      </div>
+      <div class="day">
+        <div class="dh"><div class="d">Day 2</div><div class="dd">Thu · Nov 12</div></div>
+        <ul>
+          <li><time>8:30 AM</time>Opening keynote address</li>
+          <li><time>10:00 AM</time>Concurrent breakout sessions</li>
+          <li><time>12:00 PM</time>Exhibit hall lunch</li>
+          <li><time>4:30 PM</time>Poster session &amp; reception</li>
+        </ul>
+      </div>
+      <div class="day">
+        <div class="dh"><div class="d">Day 3</div><div class="dd">Fri · Nov 13</div></div>
+        <ul>
+          <li><time>8:30 AM</time>Morning keynote</li>
+          <li><time>10:00 AM</time>Concurrent breakout sessions</li>
+          <li><time>12:30 PM</time>Awards luncheon</li>
+          <li><time>7:00 PM</time>Networking night (off-site)</li>
+        </ul>
+      </div>
+      <div class="day">
+        <div class="dh"><div class="d">Day 4</div><div class="dd">Sat · Nov 14</div></div>
+        <ul>
+          <li><time>8:30 AM</time>Field-focused sessions</li>
+          <li><time>10:30 AM</time>Closing plenary &amp; panel</li>
+          <li><time>12:30 PM</time>Conference adjourns</li>
+          <li><time>1:30 PM</time>Optional Mojave field tour departs</li>
+        </ul>
+      </div>
+    </div>
+    <p class="agenda-note"><b>Note:</b> Concurrent breakout sessions run each afternoon. Workshops and the field tour require separate registration and have limited capacity.</p>
+  </div>
+</section>
+
+<!-- FIELD TOUR -->
+<section class="tour">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Optional add-on · Saturday</span>
+      <h2>Soil in the Desert: a Mojave field day</h2>
+      <p>A guided half-day tour of arid-land restoration sites and a Southern Nevada urban agriculture project. See salinity management, biocrust recovery, and water-limited soil building firsthand, with researchers from the regional conservation district. Transport, lunch, and field kit included.</p>
+      <div style="margin-top:20px;display:flex;align-items:baseline;gap:12px"><span class="price-tag">$120</span><span style="color:#c8dcbb">per person · limited to 90 seats</span></div>
+    </div>
+    <div class="tbox">
+      <div style="font-family:var(--slab);font-weight:700;color:#fff;font-size:1.1rem">What's included</div>
+      <ul>
+        <li>Round-trip coach from Caesars Forum</li>
+        <li>Two field sites + urban ag stop</li>
+        <li>Boxed lunch &amp; water</li>
+        <li>2.0 CCA CEUs (Soil &amp; Water)</li>
+        <li>Returns by 6:00 PM</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="register">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Registration</span>
+      <h2>Rates &amp; passes</h2>
+      <p>Full conference passes include all sessions, the exhibit hall, keynotes, receptions, and CEU reporting.</p>
+    </div>
+    <div class="earlybird">⏳ Early-bird pricing shown below ends September 30, 2026. Rates increase on-site.</div>
+    <div class="price-grid">
+      <div class="price">
+        <div class="t">Student</div>
+        <div class="amt">$195</div>
+        <div class="sub">With valid full-time student ID</div>
+        <a href="#" class="btn btn-dark">Register</a>
+      </div>
+      <div class="price feat">
+        <div class="rib">Most popular</div>
+        <div class="t">NASHA Member</div>
+        <div class="amt">$795 <small>early</small></div>
+        <div class="sub">Full 4-day conference pass</div>
+        <a href="#" class="btn btn-primary">Register</a>
+      </div>
+      <div class="price">
+        <div class="t">Non-member</div>
+        <div class="amt">$945 <small>early</small></div>
+        <div class="sub">Full pass · membership add-on available</div>
+        <a href="#" class="btn btn-dark">Register</a>
+      </div>
+      <div class="price">
+        <div class="t">Farmer / Rancher</div>
+        <div class="amt">$395</div>
+        <div class="sub">For active producers</div>
+        <a href="#" class="btn btn-dark">Register</a>
+      </div>
+    </div>
+    <div class="ceu">
+      🎓 <b>Continuing education:</b> SoilCon 2026 is approved for up to <b>18.5 CCA CEUs</b> across Soil &amp; Water Management, Nutrient Management, and Crop Management categories. Certificates are issued electronically within 10 business days of the conference. Single-day passes ($325) and exhibitor packages (from $2,400) are available through the registration portal.
+    </div>
+  </div>
+</section>
+
+<!-- VENUE -->
+<section id="venue">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Venue &amp; travel</span>
+      <h2>Caesars Forum, Las Vegas</h2>
+    </div>
+    <div class="venue-grid">
+      <div class="venue-card">
+        <h3>Caesars Forum</h3>
+        <div class="addr">3911 Koval Lane, Las Vegas, NV 89109</div>
+        <p style="color:var(--muted)">One of the largest conference centers on the Strip, connected by covered walkway to the host hotels. All keynotes, sessions, and the exhibit hall are on a single level.</p>
+        <div class="hotelbox">
+          <div class="h">Official host hotel room block</div>
+          <div class="r">Harrah's Las Vegas — from $139/night</div>
+          <div class="n">Discounted NASHA rate available through October 17, 2026, or until the block sells out. Booking code <b>SOILCON26</b>. Overflow block at The LINQ.</div>
+        </div>
+        <div style="margin-top:20px"><a href="#register" class="btn btn-primary">Book housing</a></div>
+      </div>
+      <div class="mapbox" role="img" aria-label="Map showing Caesars Forum location in Las Vegas">
+        <div class="rd"></div>
+        <div class="pin"><div class="dot"></div><div class="lbl">Caesars Forum</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSORS -->
+<section style="background:var(--white);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center;margin:0 auto 42px">
+      <span class="eyebrow">2026 sponsors &amp; exhibitors</span>
+      <h2>Backed by the industry</h2>
+    </div>
+    <div class="tier-lbl">Presenting partners</div>
+    <div class="spon-grid">
+      <div class="logo">Rootline<span>Bio</span></div>
+      <div class="logo">TerraNova <span>Soils</span></div>
+      <div class="logo">Verdant <span>Carbon</span></div>
+      <div class="logo">Cornerstone <span>Ag&nbsp;Finance</span></div>
+    </div>
+    <div class="tier-lbl" style="margin-top:28px">Exhibitors</div>
+    <div class="spon-grid">
+      <div class="logo">AgriSense</div>
+      <div class="logo">SoilKit</div>
+      <div class="logo">GreenSpan <span>Instruments</span></div>
+      <div class="logo">Meridian <span>Seed</span></div>
+      <div class="logo">Blackland <span>Labs</span></div>
+      <div class="logo">Cover&amp;Co</div>
+      <div class="logo">FieldReturn</div>
+      <div class="logo">Pivot <span>Nutrients</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Good to know</span><h2>Attendee FAQ</h2></div>
+    <div class="faq-item"><h3>What does a full conference pass include?</h3><p>All keynotes and concurrent sessions, the exhibit hall, the welcome and poster receptions, daily lunches, and CEU processing. Pre-conference workshops and the Mojave field tour are separate add-ons.</p></div>
+    <div class="faq-item"><h3>How do I claim CCA CEUs?</h3><p>Scan your badge at each session entrance. Your attendance is logged automatically and a certificate is emailed within 10 business days. Self-reporting to your CCA board is not required.</p></div>
+    <div class="faq-item"><h3>What's the dress code?</h3><p>Business casual for the main program. Workshops and the field tour involve outdoor sites, so closed-toe shoes and layers are recommended.</p></div>
+    <div class="faq-item"><h3>Can I register on-site?</h3><p>Yes, at the Caesars Forum registration desk beginning 8:00 AM Wednesday, though on-site rates are higher and popular workshops may be sold out.</p></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--wheat)">November 11–14, 2026 · Las Vegas</span>
+    <h2 style="margin-top:14px">Spend four days with people who take soil seriously.</h2>
+    <p>Join 1,200+ colleagues at SoilCon 2026. Early-bird rates end September 30.</p>
+    <div class="cta-row">
+      <a href="#register" class="btn btn-primary">Register now</a>
+      <a href="#agenda" class="btn btn-ghost">See the program</a>
+    </div>
+  </div>
+</section>
+
+<div class="strata"><span class="c"></span><span class="b"></span><span class="a"></span><span class="o"></span></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand"><span class="mark"></span><span style="color:#fff">SoilCon 2026<small>North American Soil Health Alliance</small></span></div>
+        <p>The annual meeting of North America's soil-health community. Produced by NASHA, a 501(c)(3) nonprofit membership organization.</p>
+      </div>
+      <div>
+        <h4>Conference</h4>
+        <a href="#about">About</a>
+        <a href="#agenda">Schedule</a>
+        <a href="#venue">Venue &amp; hotels</a>
+        <a href="#register">Register</a>
+      </div>
+      <div>
+        <h4>Attend</h4>
+        <a href="#register">Register</a>
+        <a href="#venue">Venue &amp; hotels</a>
+        <a href="#register">Group rates</a>
+        <a href="#register">Exhibit &amp; sponsor</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:register@soilcon.org">register@soilcon.org</a>
+        <a href="mailto:exhibits@soilcon.org">exhibits@soilcon.org</a>
+        <a href="#top">(402) 555-0148</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 North American Soil Health Alliance. All rights reserved.</div>
+      <div>Privacy · Terms · Code of Conduct · Refund Policy</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var mb=document.getElementById('menuBtn'),nv=document.getElementById('nav');
+  mb.addEventListener('click',function(){nv.classList.toggle('open')});
+  nv.addEventListener('click',function(e){if(e.target.tagName==='A')nv.classList.remove('open')});
+</script>
+</body>
+</html>
